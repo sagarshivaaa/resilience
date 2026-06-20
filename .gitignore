@@ -1,0 +1,20 @@
+# Python
+backend/venv/
+__pycache__/
+*.pyc
+backend/.env
+backend/sql_app.db
+*.db
+
+# Node / Vite
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Infra (contains secure deployment info, never push)
+server/
+
+# Editor/OS
+.DS_Store
+Thumbs.db
+*.log
