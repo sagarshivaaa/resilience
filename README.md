@@ -1,4 +1,4 @@
-# 🚀 Antigravity PromptWars Starter Kit
+# Resilience
 
 A high-performance, beautiful vibe-coding starter template for React 19 (TypeScript, Vite) and Python FastAPI (SQLAlchemy, SQLite).
 

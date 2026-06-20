@@ -65,8 +65,8 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({ open, onOpenChange }) =>
       {!open && (
         <button
           onClick={() => onOpenChange(true)}
-          className="fab btn-primary"
-          style={{ bottom: 24, right: 24, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', paddingRight: '0.75rem' }}
+          className="fab fab-wide btn-primary"
+          style={{ bottom: 24, right: 24 }}
           aria-label="Open chat companion"
           title="Talk to your companion"
         >

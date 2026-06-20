@@ -2,7 +2,7 @@ from pydantic_settings import BaseSettings
 
 
 class Settings(BaseSettings):
-    PROJECT_NAME: str = "Resilience API"
+    PROJECT_NAME: str = "Resilience"
     API_V1_STR: str = "/api/v1"
 
     # PostgreSQL for local dev + prod. Falls back to a local sqlite file only so

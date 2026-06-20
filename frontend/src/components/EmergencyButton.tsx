@@ -9,8 +9,8 @@ interface EmergencyButtonProps {
 export const EmergencyButton: React.FC<EmergencyButtonProps> = ({ onClick }) => (
   <button
     onClick={onClick}
-    className="fab btn-danger animate-pulse-glow"
-    style={{ bottom: 92, right: 24, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', paddingRight: '1rem' }}
+    className="fab fab-wide btn-danger animate-pulse-glow"
+    style={{ bottom: 92, right: 24 }}
     aria-label="Open emergency help"
     title="Need help now?"
   >

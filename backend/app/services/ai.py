@@ -25,7 +25,7 @@ def ask_gemini(prompt: str, system_instruction: str) -> str:
 
         client = Anthropic(api_key=settings.ANTHROPIC_API_KEY)
         message = client.messages.create(
-            model="claude-opus-4-1-20250805",
+            model="claude-sonnet-4-6",
             max_tokens=1024,
             system=system_instruction,
             messages=[
