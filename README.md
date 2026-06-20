@@ -2,6 +2,15 @@
 
 A high-performance, beautiful vibe-coding starter template for React 19 (TypeScript, Vite) and Python FastAPI (SQLAlchemy, SQLite).
 
+Key feature : 
+Chat support - Anthropic,
+Emergency contact for govt helplines,
+
+Security key features:
+JWT
+Google Cloud Secret Manage
+HTTPS connection
+
 This kit is fully optimized for **Antigravity** (your AI coding agent) with workspace-level instructions that enable Claude-style commands to plan, build, design, name, and pitch your hackathon projects instantly.
 
 ---
