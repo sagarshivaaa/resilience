@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resilience — Product Requirements Document</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #080c14;
+            --bg-secondary: #0c1220;
+            --bg-tertiary: #121a2e;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --primary: #8b5cf6;
+            --secondary: #06b6d4;
+            --border: #1e293b;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Outfit', sans-serif;
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+        h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #a855f7 0%, #06b6d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1rem;
+        }
+        h2 {
+            font-size: 1.75rem;
+            margin-top: 2.5rem;
+            color: #c084fc;
+        }
+        h3 {
+            font-size: 1.25rem;
+            margin-top: 1.5rem;
+            color: var(--secondary);
+        }
+        .container {
+            max-width: 900px;
+            margin: 3rem auto;
+            padding: 3rem;
+            background: rgba(12, 18, 32, 0.6);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin-bottom: 1.25rem;
+        }
+        ul {
+            margin-bottom: 1.5rem;
+            padding-left: 1.5rem;
+        }
+        li {
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+        pre {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            padding: 1.25rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+            color: #ec4899;
+        }
+        pre code {
+            color: var(--text-primary);
+        }
+        strong {
+            color: var(--text-primary);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Resilience — Product Requirements Document</h1>
+
+<strong>Tagline:</strong> _Grow stronger with every insight._
+
+<p>Resilience is an adaptive wellness companion for Indian students preparing for high-stakes competitive exams (NEET, JEE, CUET, CAT, GATE, UPSC). It closes the loop between <em>how a student feels</em>, <em>what they do about it</em>, and <em>what actually works for them</em> — learning each student's personal playbook of stress interventions over time.</p>
+
+<p>This document describes the <strong>product as actually implemented</strong> in the codebase, cross-checked against the SQLAlchemy models, Pydantic schemas, and FastAPI routers — not the aspirational plan.</p>
+
+<p>---</p>
+
+<h2>1. Problem Statement</h2>
+
+<p>Students in competitive-exam prep face sustained, high-intensity stress: burnout, self-doubt, sleep loss, and social comparison. Generic mood trackers log a number and stop there. They don't interpret <em>why</em> a student feels the way they do, don't suggest anything actionable, and never learn which coping strategies help <em>this specific person</em>.</p>
+
+<p>The result: students either get no support, or get one-size-fits-all advice that ignores what has actually worked for them before.</p>
+
+<h2>2. Target User</h2>
+
+<strong>Primary persona:</strong> A 17–22 year old Indian student in an intensive exam-prep cycle.
+<ul>
+<li>Under recurring, predictable stress spikes (mock results, syllabus pressure, family expectations).</li>
+<li>Has a smartphone/laptop and a few spare minutes between study blocks.</li>
+<li>Needs low-friction emotional support and a sense of measurable progress, plus an always-available safety net in a crisis.</li>
+</ul>
+
+<h2>3. Shipped Feature List</h2>
+
+<p>Only features that are actually wired end-to-end (model → schema → route → UI) are listed.</p>
+
+<ul>
+<li><strong>Secure account + onboarding</strong> — username/password sign-up with profile (display name, avatar, age, exam target, region, optional phone + emergency contact). JWT issued as an httpOnly cookie.</li>
+<li><strong>AI mood check-in loop</strong> — student logs a 1–10 mood score plus an optional free-text journal note. Claude extracts stress-trigger tags and writes a one-line empathetic reflection.</li>
+<li><strong>Personalized intervention ranking</strong> — after each check-in, interventions are ranked by <em>this student's</em> historical effectiveness per category (computed from past mood deltas), not a generic list.</li>
+<li><strong>Guided intervention + re-check</strong> — student starts a suggested exercise (timed), then records how they feel afterward; the mood delta feeds back into future ranking.</li>
+<li><strong>Resilience score + trend</strong> — a computed 0–100 score with a 14-day trend line and a check-in streak, derived live from check-ins and intervention outcomes.</li>
+<li><strong>Soothing companion chatbot</strong> — a calm, always-available Claude chat persona with conversation memory that gently surfaces the Emergency flow on crisis language.</li>
+<li><strong>Emergency support</strong> — always-visible Emergency button surfacing region-aware mental-health helplines plus the student's own emergency contact.</li>
+<li><strong>Motivation surfaces</strong> — rotating quote banner and a "dropout success stories" wall to reframe exam pressure.</li>
+<li><strong>Demo seed data</strong> — a fully populated <code>judge</code> account so the dashboard is never empty in a demo.</li>
+</ul>
+
+<h2>4. Database Schema (as implemented)</h2>
+
+<p>SQLAlchemy models, SQLite in local/dev (<code>DATABASE_URL</code> is configurable to PostgreSQL). Every model is registered in <code>app/models/__init__.py</code> so <code>Base.metadata.create_all</code> picks it up.</p>
+
+<h3><code>profiles</code></h3>
+<p>| Field | Type | Notes |</p>
+<p>|---|---|---|</p>
+<p>| id | Integer, PK | |</p>
+<p>| username | String, unique, not null | login identity |</p>
+<p>| password_hash | String, not null | bcrypt via passlib — never returned |</p>
+<p>| display_name | String, not null | |</p>
+<p>| avatar | String, not null | key into frontend avatar set |</p>
+<p>| age | Integer, nullable | |</p>
+<p>| exam_target | String, not null | NEET / JEE / CUET / CAT / GATE / UPSC / Other |</p>
+<p>| region | String, not null | drives helpline lookup |</p>
+<p>| phone_number | String, nullable | |</p>
+<p>| emergency_contact_name | String, nullable | |</p>
+<p>| emergency_contact_phone | String, nullable | |</p>
+<p>| created_at | DateTime | default now |</p>
+
+<h3><code>mood_checkins</code></h3>
+<p>| Field | Type | Notes |</p>
+<p>|---|---|---|</p>
+<p>| id | Integer, PK | |</p>
+<p>| profile_id | Integer, FK → profiles.id | indexed |</p>
+<p>| mood_score | Integer, not null | 1–10 |</p>
+<p>| note | Text, nullable | journal entry |</p>
+<p>| stress_triggers | Text, nullable | JSON-encoded list of AI tags |</p>
+<p>| ai_summary | Text, nullable | one-line AI reflection |</p>
+<p>| created_at | DateTime | default now |</p>
+
+<h3><code>interventions</code> (seeded, read-only via API)</h3>
+<p>| Field | Type | Notes |</p>
+<p>|---|---|---|</p>
+<p>| id | Integer, PK | |</p>
+<p>| name | String, not null | |</p>
+<p>| category | String, not null | mindfulness / exercise / social / academic_break / games |</p>
+<p>| description | Text, not null | |</p>
+<p>| duration_minutes | Integer, not null | 0 for games (no timer) |</p>
+<p>| instructions | Text, not null | for games, holds the URL |</p>
+<p>| link | String, nullable | optional external link |</p>
+
+<h3><code>intervention_logs</code></h3>
+<p>| Field | Type | Notes |</p>
+<p>|---|---|---|</p>
+<p>| id | Integer, PK | |</p>
+<p>| profile_id | Integer, FK → profiles.id | indexed |</p>
+<p>| intervention_id | Integer, FK → interventions.id | |</p>
+<p>| mood_checkin_id | Integer, FK → mood_checkins.id, nullable | triggering check-in |</p>
+<p>| mood_before | Integer, not null | |</p>
+<p>| mood_after | Integer, nullable | filled by re-check |</p>
+<p>| started_at | DateTime | default now |</p>
+<p>| completed_at | DateTime, nullable | |</p>
+
+<p>Effectiveness (<code>mood_after − mood_before</code>) is computed in Python at read time — no stored column.</p>
+
+<h3><code>helplines</code>, <code>success_stories</code>, <code>quotes</code> (seeded, read-only)</h3>
+<ul>
+<li><strong>helplines</strong>: id, region, org_name, phone_number, description?</li>
+<li><strong>success_stories</strong>: id, name, headline, story, image_url?</li>
+<li><strong>quotes</strong>: id, text, author?</li>
+</ul>
+
+<h3><code>chat_messages</code></h3>
+<p>| Field | Type | Notes |</p>
+<p>|---|---|---|</p>
+<p>| id | Integer, PK | |</p>
+<p>| profile_id | Integer, FK → profiles.id | indexed |</p>
+<p>| role | String, not null | "user" / "assistant" |</p>
+<p>| content | Text, not null | |</p>
+<p>| created_at | DateTime | default now |</p>
+
+<h2>5. API Endpoint Reference</h2>
+
+<p>All routes are under <code>/api/v1</code>. Endpoints marked 🔒 require a valid <code>access_token</code> cookie and resolve identity via <code>get_current_user</code> — none accept a client-supplied profile id.</p>
+
+<p>| Method | Path | Request | Response |</p>
+<p>|---|---|---|---|</p>
+<p>| POST | <code>/auth/signup</code> | username, password, display_name, avatar, exam_target, region, + optional fields | Profile (no password_hash); sets cookie |</p>
+<p>| POST | <code>/auth/login</code> | username, password | Profile; sets cookie. Generic 401 on failure |</p>
+<p>| POST | <code>/auth/logout</code> | — | clears cookie |</p>
+<p>| GET 🔒 | <code>/auth/me</code> | — | current Profile |</p>
+<p>| PUT 🔒 | <code>/profiles/me</code> | partial ProfileUpdate | updated Profile |</p>
+<p>| POST 🔒 | <code>/checkins/</code> | mood_score, note? | <code>{ checkin, suggested_interventions[] }</code> |</p>
+<p>| GET 🔒 | <code>/checkins/</code> | — | MoodCheckIn[] (chronological) |</p>
+<p>| GET | <code>/interventions/</code> | — | Intervention[] |</p>
+<p>| POST 🔒 | <code>/intervention-logs/</code> | intervention_id, mood_checkin_id?, mood_before | InterventionLog |</p>
+<p>| PUT 🔒 | <code>/intervention-logs/{id}/recheck</code> | mood_after | InterventionLog (404 if not owner) |</p>
+<p>| GET 🔒 | <code>/intervention-logs/</code> | — | InterventionLog[] |</p>
+<p>| GET 🔒 | <code>/resilience/me</code> | — | <code>{ score, streak, trend[] }</code> |</p>
+<p>| GET | <code>/helplines/?region=</code> | region query | Helpline[] (region + National) |</p>
+<p>| GET | <code>/success-stories/</code> | — | SuccessStory[] |</p>
+<p>| GET | <code>/quotes/</code> | — | Quote[] |</p>
+<p>| POST 🔒 | <code>/chat/</code> | content | <code>{ user_message, assistant_message }</code> |</p>
+<p>| GET 🔒 | <code>/chat/</code> | — | ChatMessage[] |</p>
+
+<h2>6. Security Model</h2>
+
+<ul>
+<li><strong>Passwords</strong> hashed with passlib/bcrypt — plaintext never stored or returned (<code>Profile</code> schema deliberately omits <code>password_hash</code>).</li>
+<li><strong>JWT</strong> (HS256, 24h) delivered as an <strong>httpOnly, SameSite=Lax cookie</strong>, so client JS / XSS cannot read it. <code>Secure</code> flag toggled by <code>COOKIE_SECURE</code> for prod HTTPS.</li>
+<li><strong>Identity from token, not client</strong> — every protected route derives the profile from the cookie; the recheck endpoint returns 404 (not 403) for another user's log, avoiding IDOR + existence leaks.</li>
+<li><strong>Generic login failures</strong> to prevent username enumeration.</li>
+<li><strong>Rate limiting</strong> on <code>/auth/login</code> (10/min/IP via slowapi).</li>
+<li><strong>Secrets in <code>.env</code></strong> — <code>ANTHROPIC_API_KEY</code> / <code>JWT_SECRET</code> are never hardcoded.</li>
+</ul>
+
+<h2>7. AI Integration</h2>
+
+<p>All model calls route through a single service, <code>app/services/ai.py</code> (<code>ask_gemini(prompt, system_instruction)</code>, backed by Claude <code>claude-sonnet-4-6</code>). The call is guarded — on any failure it returns an empty string so callers degrade gracefully. Two call sites:</p>
+<p>1. <strong>Check-in analysis</strong> — extracts <code>stress_triggers</code> + an empathetic <code>summary</code> as strict JSON (defensively parsed; never raises).</p>
+<p>2. <strong>Companion chat</strong> — a calm persona with recent-message context that never diagnoses and surfaces the Emergency flow on crisis language.</p>
+
+<h2>8. Testing</h2>
+
+<ul>
+<li><strong>28 pytest tests</strong> (<code>backend/app/tests/</code>) cover auth, profile updates, check-ins, intervention log create/recheck/ownership, resilience scoring, chat, and seeded reference data — run against an isolated in-memory SQLite DB with the AI calls stubbed.</li>
+<li><strong>Playwright UAT script</strong> walks the signup → check-in → intervention → re-check journey plus a login error state, capturing screenshots.</li>
+</ul>
+
+<h2>9. Known Limitations</h2>
+
+<ul>
+<li><strong>AI dependence for tags/summary</strong> — with no API key set, check-ins still save but fall back to an empty trigger list and a generic summary.</li>
+<li><strong>Intervention ranking is cold-start neutral</strong> — until a student completes a few interventions, ranking has no personal signal and returns the default order.</li>
+<li><strong>Region helplines are National-only in seed data</strong> — region-specific lines fall back to National entries until more rows are seeded.</li>
+<li><strong>No password reset / email flow</strong> — accounts are recoverable only via known credentials.</li>
+<li><strong>Single-process SQLite by default</strong> — fine for demo/dev; production would point <code>DATABASE_URL</code> at PostgreSQL.</li>
+<li><strong>Frontend dev server needs a backend proxy</strong> — <code>/api/v1</code> calls assume a proxy or <code>VITE_API_URL</code>; this is not yet committed.</li>
+</ul>
+</content>
+
+    </div>
+</body>
+</html>
