@@ -34,6 +34,64 @@
   --radius-xl: 24px;
 }
 
+/*
+ * theme-ocean — light, calm palette (DEFAULT for Resilience).
+ * Soft off-white / pale-blue backgrounds, teal/blue accent, gentle shadows.
+ * Applied as a class on the root container; this is the shipped default look.
+ */
+.theme-ocean {
+  --bg-primary: 205 50% 97%;
+  --bg-secondary: 0 0% 100%;
+  --bg-tertiary: 205 45% 95%;
+
+  --text-primary: 215 35% 18%;
+  --text-secondary: 215 18% 42%;
+  --text-muted: 215 14% 58%;
+
+  --primary: 190 80% 42%;
+  --primary-hover: 190 80% 35%;
+  --primary-glow: hsl(var(--primary) / 0.25);
+
+  --secondary: 205 85% 55%;
+  --secondary-hover: 205 85% 45%;
+  --secondary-glow: hsl(var(--secondary) / 0.25);
+
+  --success: 152 60% 42%;
+  --warning: 38 92% 50%;
+  --error: 356 70% 54%;
+
+  --border-color: 205 35% 88%;
+  --border-focus: 190 80% 45%;
+
+  /* gentle, soft shadow used by glass-panel below */
+  --panel-bg: 0 0% 100%;
+  --shadow-soft: 0 4px 20px -4px hsl(205 40% 60% / 0.18);
+  --shadow-soft-hover: 0 10px 30px -6px hsl(205 40% 55% / 0.28);
+}
+
+/* Optional dark fallback theme if a toggle is wired later via useTheme */
+[data-theme='dark'] .theme-ocean,
+.theme-ocean[data-theme='dark'] {
+  --bg-primary: 215 40% 9%;
+  --bg-secondary: 215 38% 12%;
+  --bg-tertiary: 215 35% 16%;
+
+  --text-primary: 205 40% 96%;
+  --text-secondary: 205 18% 70%;
+  --text-muted: 205 14% 52%;
+
+  --border-color: 215 28% 22%;
+  --panel-bg: 215 38% 12%;
+  --shadow-soft: 0 6px 24px -6px hsl(0 0% 0% / 0.5);
+  --shadow-soft-hover: 0 12px 34px -6px hsl(0 0% 0% / 0.6);
+}
+
+/* Smooth color transitions when toggling theme */
+.theme-transition,
+.theme-transition * {
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
 /* Base Styles */
 * {
   box-sizing: border-box;
@@ -91,6 +149,20 @@ h1, h2, h3, h4, h5, h6 {
   box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.45);
 }
 
+/* In the light ocean theme, the "glass-panel" becomes a soft white card */
+.theme-ocean .glass-panel {
+  background: hsl(var(--panel-bg));
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid hsl(var(--border-color));
+  box-shadow: var(--shadow-soft);
+}
+
+.theme-ocean .glass-panel:hover {
+  border-color: hsl(var(--primary) / 0.4);
+  box-shadow: var(--shadow-soft-hover);
+}
+
 /* Neon Glow Button Card utilities */
 .glow-card {
   position: relative;
@@ -118,6 +190,13 @@ h1, h2, h3, h4, h5, h6 {
 /* Gradient text */
 .text-gradient {
   background: linear-gradient(135deg, #a855f7 0%, #3b82f6 50%, #06b6d4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Ocean theme re-skins the gradient to teal/blue */
+.theme-ocean .text-gradient {
+  background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -268,4 +347,134 @@ button {
   background-color: hsl(var(--primary) / 0.15);
   color: #c084fc;
   border: 1px solid hsl(var(--primary) / 0.3);
+}
+
+.theme-ocean .badge-success { color: hsl(var(--success)); }
+.theme-ocean .badge-warning { color: hsl(38 80% 38%); }
+.theme-ocean .badge-error { color: hsl(var(--error)); }
+.theme-ocean .badge-primary {
+  color: hsl(var(--primary));
+  background-color: hsl(var(--primary) / 0.12);
+  border: 1px solid hsl(var(--primary) / 0.3);
+}
+
+/* ---- Spinner ---- */
+@keyframes spin { to { transform: rotate(360deg); } }
+.animate-spin { animation: spin 0.7s linear infinite; }
+
+.spinner {
+  display: inline-block;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  animation: spin 0.7s linear infinite;
+}
+
+/* ---- Skeleton shimmer ---- */
+@keyframes skeleton-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton {
+  border-radius: var(--radius-sm);
+  background: linear-gradient(
+    90deg,
+    hsl(var(--bg-tertiary)) 25%,
+    hsl(var(--border-color)) 37%,
+    hsl(var(--bg-tertiary)) 63%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+/* ---- Chat typing indicator ---- */
+@keyframes typing-bounce {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+  40% { transform: translateY(-4px); opacity: 1; }
+}
+.typing-dots { display: inline-flex; gap: 4px; align-items: center; }
+.typing-dots span {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: hsl(var(--primary));
+  animation: typing-bounce 1.2s infinite ease-in-out;
+}
+.typing-dots span:nth-child(2) { animation-delay: 0.18s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.36s; }
+
+/* ---- Scale-in (modals) ---- */
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+.animate-scale-in { animation: scaleIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+/* ---- Mood slider (range input) ---- */
+input[type='range'].mood-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, hsl(var(--error)) 0%, hsl(var(--warning)) 50%, hsl(var(--success)) 100%);
+  outline: none;
+  box-shadow: none;
+}
+input[type='range'].mood-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: hsl(var(--bg-secondary));
+  border: 3px solid hsl(var(--primary));
+  box-shadow: 0 2px 8px hsl(var(--primary) / 0.4);
+  cursor: pointer;
+}
+input[type='range'].mood-slider::-moz-range-thumb {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: hsl(var(--bg-secondary));
+  border: 3px solid hsl(var(--primary));
+  cursor: pointer;
+}
+
+/* ---- Avatar swatch grid ---- */
+.avatar-swatch {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem;
+  border: 2px solid transparent;
+  background: hsl(var(--bg-tertiary));
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.avatar-swatch:hover { transform: translateY(-2px); }
+.avatar-swatch.selected {
+  border-color: hsl(var(--primary));
+  box-shadow: 0 0 0 3px hsl(var(--primary) / 0.2);
+}
+
+/* Modal overlay */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  z-index: 1000;
+}
+
+/* Floating action buttons stack bottom-right */
+.fab {
+  position: fixed;
+  z-index: 900;
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 24px hsl(var(--primary) / 0.4);
 }
